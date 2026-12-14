@@ -1,322 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ЭКИПАЖ — развитие сыгранности управленческих команд</title>
-<meta name="description" content="ЭКИПАЖ развивает сыгранность управленческих команд: диагностика по реальному кейсу, программа развития под разрывы команды и повторная диагностика изменений.">
-<meta name="theme-color" content="#1C4FD8">
-<link rel="canonical" href="https://экипаж-ии.рф/">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="ЭКИПАЖ">
-<meta property="og:locale" content="ru_RU">
-<meta property="og:url" content="https://экипаж-ии.рф/">
-<meta property="og:title" content="ЭКИПАЖ — сыгранность команды как навык">
-<meta property="og:description" content="Диагностика по реальному кейсу, развитие под разрывы команды и повторная проверка изменений.">
-<meta property="og:image" content="https://экипаж-ии.рф/og.png">
-<meta name="twitter:card" content="summary_large_image">
-
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231C4FD8'/%3E%3Cpath d='M9 38.5h46l-6 11.5H15L9 38.5Z' fill='%23fff'/%3E%3Cpath d='M32 8v25M17.5 21.8 32 16l14.5 5.8' stroke='%23fff' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-<!-- ?v=1 — метка версии. Меняйте цифру при каждом обновлении style.css или
-     script.js, тогда браузеры и Cloudflare гарантированно возьмут новые файлы. -->
-<link rel="stylesheet" href="style.css?v=4">
-<script defer src="script.js?v=4"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЭКИПАЖ — ИИ-тренажёр командной сыгранности</title>
+<meta name="description" content="Тренируйте командное взаимодействие на управленческих кейсах. Диагностика, персональные траектории, командная программа и измерение динамики.">
+<meta name="theme-color" content="#10213e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23294ed7'/%3E%3Cpath d='M11 38h42l-7 12H18zM32 10v23M19 23l13-8 13 8' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#13243d;--muted:#52647b;--blue:#254edb;--dark:#10213e;--pale:#f2f5fb;--line:#dce4ef;--teal:#007e70;--white:#fff;--radius:20px}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;color:var(--ink);background:#fff;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e29b26;outline-offset:4px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.13;letter-spacing:-.035em}h1{font-size:clamp(39px,4.4vw,60px);font-weight:750}h2{font-size:clamp(30px,3.8vw,48px);font-weight:730}h3{font-size:21px}p{color:var(--muted)}.wrap{width:min(1200px,calc(100% - 64px));margin:auto}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--blue);margin-bottom:16px}.section{padding:94px 0}.section.soft{background:var(--pale)}.head{max-width:780px;margin-bottom:38px}.head p{font-size:18px;margin-top:16px;max-width:700px}.top{position:sticky;top:0;z-index:10;background:#ffffffef;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.navrow{height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:inline-flex;align-items:center;gap:10px;font-weight:850;font-size:19px;letter-spacing:.09em;white-space:nowrap}.mark{width:37px;height:37px;display:grid;place-items:center;border-radius:10px;background:var(--blue);color:#fff}.mark svg{width:26px;height:26px}.navlinks{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:600;color:var(--muted)}.navlinks a:hover{color:var(--blue)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:13px 20px;min-height:48px;background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:10px;font-weight:700;line-height:1.3;transition:background .15s,transform .15s}.btn:hover{background:#173bbd;transform:translateY(-1px)}.btn.alt{background:transparent;color:var(--ink);border-color:#b9c9de}.btn.alt:hover{background:var(--pale)}.btn.small{font-size:14px;padding:10px 16px;min-height:42px}.hero{padding:76px 0 65px;background:radial-gradient(ellipse at 86% 20%,#e0e9ff 0,transparent 58%),linear-gradient(180deg,#f7f9fe,#fff)}.hero-grid{display:grid;grid-template-columns:1fr 1.06fr;gap:42px;align-items:center}.hero h1 span{color:var(--blue)}.hero .lead{font-size:20px;margin-top:23px;max-width:565px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.micro{font-size:13px;color:var(--muted);margin-top:14px}.product{background:#fff;border:1px solid #d5deed;border-radius:18px;box-shadow:0 25px 65px #183e8020;overflow:hidden}.appbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}.appbar strong{color:var(--ink);font-size:13px}.tag{display:inline-block;background:#eaf0ff;color:#2349c0;font-size:11px;font-weight:750;padding:4px 8px;border-radius:5px;line-height:1.4}.appbody{padding:22px}.appbody h3{margin:5px 0 15px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{border:1px solid var(--line);border-radius:10px;padding:13px 11px}.metric small{display:block;color:var(--muted);font-size:11px;line-height:1.3;min-height:29px}.metric b{font-size:26px;letter-spacing:-.06em;display:block;line-height:1.4}.metric em{font-size:11px;color:var(--teal);font-style:normal}.plot{margin-top:16px;padding:14px 0 0;border-top:1px solid var(--line)}.plot-title{font-size:12px;font-weight:700;display:flex;justify-content:space-between;gap:8px}.plot-title span{font-weight:400;color:var(--muted)}.timeline{position:relative;margin:22px 4px 8px;height:42px}.track{position:absolute;height:8px;background:#dfe6f2;border-radius:8px;top:10px;width:100%}.track:before{content:'';position:absolute;width:72%;height:100%;background:#a9bdfa;border-radius:8px}.dot{position:absolute;top:6px;left:var(--x);width:16px;height:16px;border:3px solid #fff;box-shadow:0 0 0 1px var(--blue);background:var(--blue);border-radius:50%;transform:translateX(-50%)}.time-label{position:absolute;top:27px;font-size:10px;color:var(--muted);transform:translateX(-50%);left:var(--x)}.time-label:first-of-type{transform:none}.insight{display:flex;gap:10px;align-items:flex-start;background:#f0f5ff;border:1px solid #e1e9fa;border-radius:10px;padding:13px;font-size:12px}.insight b{display:block;font-size:13px}.insight p{font-size:12px;line-height:1.5}.symbol{flex:0 0 26px;width:26px;height:26px;background:var(--blue);color:white;display:grid;place-items:center;border-radius:7px;font-weight:750}.appfoot{padding:10px 18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.proof{border-block:1px solid var(--line);padding:25px 0}.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}.proof-item{display:flex;align-items:center;gap:13px}.proof-item:not(:last-child){border-right:1px solid var(--line);padding-right:20px}.proof-item b{display:block;font-size:15px}.proof-item p{font-size:13px}.proof-icon{font-size:23px;color:var(--blue);font-weight:750}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:#fff}.card p{margin-top:12px;font-size:15px}.num{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.1em;display:block;margin-bottom:24px}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:step}.step{position:relative;border-top:3px solid var(--blue);padding:20px 12px 0 0}.step .num{margin-bottom:12px}.step h3{font-size:19px}.step p{font-size:14px;margin-top:9px}.dark{background:var(--dark);color:white}.dark .eyebrow{color:#a7bfff}.dark .head p{color:#c2d0e5}.demo-shell{display:grid;grid-template-columns:230px minmax(0,1fr);border-radius:18px;background:#fff;color:var(--ink);overflow:hidden;min-height:490px;border:1px solid #d0ddf4}.demo-nav{background:#edf2fa;padding:22px 14px;border-right:1px solid var(--line)}.demo-nav .brand{font-size:14px;margin:0 7px 22px}.demo-nav .mark{width:28px;height:28px}.demo-nav .mark svg{width:19px}.tabs{display:grid;gap:5px}.tab{border:0;background:transparent;color:#4a5e79;font-size:14px;text-align:left;padding:13px 12px;line-height:1.35;border-radius:8px;font-weight:600;display:flex;gap:9px;align-items:center}.tab[aria-selected=true]{background:#dce7ff;color:#2046c6}.tab:hover{background:#e2eafa}.demo-main{padding:29px 32px;min-width:0}.demo-main .title-row{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:21px}.demo-main h3{font-size:27px}.demo-main h4{font-size:15px;margin:0 0 8px}.demo-main p{font-size:14px}.demo-main .sub{margin-top:5px}.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.mini{padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;min-width:0}.mini.tint{background:#f3f6fc}.mini p+p{margin-top:7px}.mini strong{color:var(--ink)}.rolelist{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:18px 0}.role{padding:11px 6px;background:#f0f4fb;text-align:center;border-radius:8px;font-size:11px;line-height:1.3;color:#4a5e79}.avatar{display:grid;place-items:center;margin:0 auto 6px;background:#dce7fd;color:#234ccf;width:30px;height:30px;border-radius:50%;font-weight:700;font-size:13px}.event{display:grid;grid-template-columns:50px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.event:last-child{border:0}.event time{font-weight:700;color:var(--blue);font-size:13px}.event p{font-size:13px}.key{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;display:block}.rowline{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin:10px 0}.rowline span:last-child{font-weight:700}.bar{height:8px;border-radius:6px;background:#e6ecf5;overflow:hidden;margin:5px 0 12px}.bar i{display:block;background:var(--blue);height:100%;border-radius:6px;width:var(--w)}.bar.before i{background:#91a5c1}.compare{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:0;align-items:center;font-size:13px}.compare>*{padding:11px 8px;border-bottom:1px solid var(--line)}.compare .colhead{font-size:11px;color:var(--muted);font-weight:700}.compare strong{font-size:17px}.compare .good{color:var(--teal)}.nextrow{display:flex;justify-content:space-between;align-items:center;margin-top:19px;gap:10px}.nextrow span{font-size:12px;color:var(--muted)}.demo-notice{margin-top:14px;color:#bfcee5;font-size:13px}.program-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.lesson{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff}.lesson .num{margin-bottom:12px}.lesson p{font-size:14px;margin-top:9px}.lesson .rule{font-size:13px;color:var(--ink);border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.feature{border:1px solid var(--line);border-radius:18px;padding:30px}.feature h3{margin-bottom:16px}.feature ul{padding-left:20px;margin:0;color:var(--muted)}.feature li+li{margin-top:9px}.trust{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.trust .card{background:#f5f8fe}.trust .card p{margin-top:10px}.trust-copy p{margin-top:17px;font-size:17px}.faq{max-width:850px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:19px 0}.faq summary{cursor:pointer;font-weight:700;list-style-position:outside;margin-left:20px}.faq p{margin:12px 0 0 20px}.pilot{background:#eaf0ff;border-radius:26px;padding:48px;display:grid;grid-template-columns:1.3fr 1fr;gap:35px;align-items:center}.pilot p{margin-top:15px}.pilot .card{padding:22px}.pilot .card p{font-size:14px}.footer{border-top:1px solid var(--line);padding:28px 0}.footrow{display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted);font-size:13px}.skip{position:absolute;left:10px;top:-100px;z-index:20;background:#fff;padding:12px}.skip:focus{top:10px}[hidden]{display:none!important}.status{font-size:13px;color:var(--muted);min-height:1.5em;margin-top:8px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:1000px){.hero-grid{grid-template-columns:1fr 1fr;gap:26px}.navlinks{gap:16px}.navlinks a:nth-child(3){display:none}.steps{grid-template-columns:repeat(3,1fr)}.section{padding:70px 0}}@media(max-width:760px){.wrap{width:calc(100% - 36px)}.navrow{height:64px}.navlinks{display:none}.hero{padding:48px 0 40px}.hero-grid,.trust,.split,.pilot{grid-template-columns:1fr}.hero .lead{font-size:18px}.section{padding:58px 0}.proof-grid,.cards,.program-grid{grid-template-columns:1fr}.proof-item:not(:last-child){border-right:0;border-bottom:1px solid var(--line);padding-bottom:15px}.proof-grid{gap:15px}.steps{grid-template-columns:1fr 1fr}.demo-shell{grid-template-columns:1fr}.demo-nav{padding:10px;border-right:0;border-bottom:1px solid var(--line)}.demo-nav .brand{display:none}.tabs{display:flex;overflow-x:auto;gap:4px}.tab{white-space:nowrap;flex:none;padding:10px;font-size:12px}.demo-main{padding:19px 16px}.demo-main h3{font-size:23px}.panel-grid{grid-template-columns:1fr}.rolelist{grid-template-columns:repeat(3,1fr)}.pilot{padding:28px}.footrow{align-items:flex-start;flex-direction:column}.head p{font-size:16px}.appbody{padding:16px}.metric{padding:10px 8px}.metric b{font-size:23px}.metric small{font-size:10px}.compare{font-size:12px}.compare strong{font-size:15px}.demo-main .title-row{flex-wrap:wrap}.brand{font-size:16px}.navrow .btn{font-size:12px;padding:9px 11px}}@media(max-width:390px){.steps{grid-template-columns:1fr}.metrics{gap:5px}.metric b{font-size:20px}.appbar{padding:12px}.actions .btn{width:100%}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}@media print{.top,.actions,.demo-nav,.nextrow,.footer,.pilot .btn{display:none}.section{padding:25px 0}.dark{background:white;color:var(--ink)}.dark .head p,.demo-notice{color:var(--muted)}.demo-shell{display:block}}
+</style>
 </head>
-<body>
-
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="#top" aria-label="ЭКИПАЖ — в начало">
-      <span class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 14.5h17l-2.2 4.2H5.7L3.5 14.5Z" fill="#fff"/><path d="M12 3v9.5M6.5 8.2 12 6l5.5 2.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <span class="wm">ЭКИПАЖ</span>
-    </a>
-    <nav class="nav" aria-label="Разделы страницы">
-      <a href="#principle">Принцип</a>
-      <a href="#how">Как это работает</a>
-      <a href="#ai">Роль ИИ</a>
-      <a href="#practice">Пример</a>
-      <a href="#change">Изменение</a>
-      <a href="#program">Программа</a>
-      <a href="#value">Для организации</a>
-    </nav>
-  </div>
-  <div class="ribbon" aria-hidden="true"><i></i><i></i><i></i></div>
-</header>
-
-<main id="top">
-
-<!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="wrap hero-g">
-    <div>
-      <div class="eyebrow">Развитие сыгранности команд</div>
-      <h1>Сыгранность команды — <em>это навык.</em> Его можно развить.</h1>
-      <p class="lead">ЭКИПАЖ наблюдает, как команда решает реальную задачу, показывает, где взаимодействие снижает результат, и превращает эти наблюдения в персональные и командные упражнения. Повторный прогон показывает, что действительно изменилось.</p>
-      <div class="cta">
-        <a class="btn" href="demo.html">Открыть демо продукта<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
-    <div class="facts" aria-label="Что даёт ЭКИПАЖ">
-      <div class="cap">Что даёт ЭКИПАЖ</div>
-      <ol>
-        <li><b class="num">1</b><span><strong>Доказательства поведения</strong>Конкретные эпизоды вместо субъективной оценки.</span></li>
-        <li><b class="num">2</b><span><strong>Персональные траектории</strong>Каждому — понятная зона роста и следующий шаг.</span></li>
-        <li><b class="num">3</b><span><strong>Тренировка под реальный разрыв</strong>Кейсы подбираются под выявленные паттерны.</span></li>
-        <li><b class="num">4</b><span><strong>Измеримый сдвиг</strong>Повторная диагностика показывает, что действительно изменилось.</span></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- ================= ПРИНЦИП ================= -->
-<section class="sec band" id="principle">
-  <div class="wrap principle">
-    <div>
-      <div class="eyebrow">Принцип</div>
-      <p class="stmt">Мы анализируем не то, что участник говорит о себе. <span>Мы смотрим, как команда реально работает вместе.</span></p>
-    </div>
-    <ol class="steps3">
-      <li class="st3"><span class="no">01</span><span class="t">Команда решает реальный управленческий кейс</span></li>
-      <li class="st3"><span class="no">02</span><span class="t">ИИ и методика фиксируют наблюдаемое поведение</span></li>
-      <li class="st3"><span class="no">03</span><span class="t">Каждый вывод связан с конкретным эпизодом стенограммы</span></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ================= КАК РАБОТАЕТ ================= -->
-<section class="sec" id="how">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Как это работает</div>
-      <h2 class="h2">Пять шагов от диагностики до проверки изменений</h2>
-    </div>
-    <ol class="path">
-      <li class="ps"><span class="no">01</span><span class="t">Диагностика</span><span class="d">Команда 45 минут решает реальный кейс. У каждого — закрытая информация, роли заранее не назначены. Разговор записывается.</span></li>
-      <li class="ps"><span class="no">02</span><span class="t">Карта сыгранности</span><span class="d">Где взаимодействие снижало результат: наблюдение, доказательство из стенограммы, влияние и что тренировать.</span></li>
-      <li class="ps"><span class="no">03</span><span class="t">Личные траектории</span><span class="d">Каждому — что сработало в сессии, где вклад можно усилить, и следующее действие для тренировки.</span></li>
-      <li class="ps"><span class="no">04</span><span class="t">Программа развития</span><span class="d">Кейсы под разрывы этой команды. Каждый тренирует один паттерн, после каждого — разбор с наставником.</span></li>
-      <li class="ps fin"><span class="no">05</span><span class="t">Повторная диагностика</span><span class="d">Новый кейс. Смотрим, изменилось ли поведение в тех же местах, где был разрыв.</span></li>
-    </ol>
-    <p class="loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>После повторной диагностики цикл можно продолжить: следующая программа строится на том, что ещё не сдвинулось.</p>
-  </div>
-</section>
-
-<!-- ================= РОЛЬ ИИ ================= -->
-<section class="sec band" id="ai">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Роль ИИ</div>
-      <h2 class="h2">ИИ берёт на себя рутину наблюдения. Смыслы задаёт методика.</h2>
-    </div>
-    <div class="ai">
-      <div class="ai-c m">
-        <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 4v3M9.5 12h.01M14.5 12h.01M9.5 15h5"/></svg></span>Что делает ИИ</div>
-        <ul>
-          <li>разделяет и структурирует обсуждение</li>
-          <li>связывает наблюдение с конкретной репликой или эпизодом</li>
-          <li>размечает заданные поведенческие индикаторы</li>
-          <li>помогает собрать персональные рекомендации</li>
-          <li>сравнивает динамику между прогонами</li>
-        </ul>
-      </div>
-      <div class="ai-c h">
-        <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 19.5c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></span>Что остаётся за методикой и человеком</div>
-        <ul>
-          <li>какие компетенции и паттерны оцениваются</li>
-          <li>критерии сильного поведения</li>
-          <li>правила интерпретации</li>
-          <li>финальная проверка спорных выводов</li>
-          <li>дизайн развивающей интервенции</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= НА ПРАКТИКЕ ================= -->
-<section class="sec" id="practice">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Как это выглядит на практике</div>
-      <h2 class="h2">Одна команда, один кейс, весь путь</h2>
-      <p class="lead">Демонстрационная команда из пяти руководителей прошла диагностику, программу развития и повторный прогон. Ниже — что увидел ЭКИПАЖ и что изменилось.</p>
-    </div>
-
-    <div class="case-g">
-      <article class="casecard">
-        <div class="cap">Кейс диагностики · 45 минут</div>
-        <h3>ЛЕСОГОРСК · Дорога через Сосновый бор</h3>
-        <p>Город строит дорогу вдоль лесного массива. Против — 8 430 жителей и экологи, за — бизнес. До выборов губернатора четыре месяца, федеральные деньги ждут заявку 30 дней. У каждого участника — закрытая карточка одной из сторон. Роли в команде заранее не закреплены.</p>
-        <p class="task">Задача: за 45 минут собрать решение из шести элементов — решение по проекту, сделка сторон, план на 30 дней, план на 12–24 месяца, публичная позиция, красные линии.</p>
-      </article>
-      <aside class="crew" aria-label="Команда в демонстрации">
-        <div class="cap">Команда в демонстрации</div>
-        <p>Пять руководителей. В кейсе каждый представляет свою сторону конфликта.</p>
-        <ul>
-          <li><img class="ph" src="dmitry.jpg" alt=""><div><div class="n">Дмитрий</div><div class="r">Вице-мэр по транспорту</div></div></li>
-          <li><img class="ph" src="mikhail.jpg" alt=""><div><div class="n">Михаил</div><div class="r">Советник губернатора</div></div></li>
-          <li><img class="ph" src="oksana.jpg" alt=""><div><div class="n">Оксана</div><div class="r">Лидер инициативной группы жителей</div></div></li>
-          <li><img class="ph" src="vano.jpg" alt=""><div><div class="n">Вано</div><div class="r">Координатор экоактивистов</div></div></li>
-          <li><img class="ph" src="sergey.jpg" alt=""><div><div class="n">Сергей</div><div class="r">Директор ТЦ, представитель предпринимателей</div></div></li>
-        </ul>
-      </aside>
-    </div>
-
-    <ol class="story" aria-label="История одного разрыва">
-      <li class="sty"><div class="no">01 · ЧТО ПРОИЗОШЛО</div><div class="t">Важное осталось в карточках</div><div class="d">Часть критически важной информации осталась у отдельных участников и не попала в обсуждение до момента принятия решения.</div></li>
-      <li class="sty"><div class="no">02 · ЧТО УВИДЕЛ ЭКИПАЖ</div><div class="t">Решение раньше экспертизы</div><div class="d">Команда начала формировать решение раньше, чем собрала распределённую экспертизу.</div></li>
-      <li class="sty"><div class="no">03 · ЧТО ТРЕНИРУЕМ</div><div class="t">Обязательный первый круг</div><div class="d">Перед обсуждением вариантов каждый вносит информацию, которой владеет только его функция.</div></li>
-      <li class="sty"><div class="no">04 · ЧТО ПРОВЕРЯЕМ</div><div class="t">До, а не после</div><div class="d">В следующем кейсе смотрим, появляется ли критическая информация до, а не после формирования решения.</div></li>
-    </ol>
-
-    <div class="block">
-      <div class="block-h"><h3>Так выглядит разрыв на карте сыгранности</h3><span class="cap">Один из пяти найденных</span></div>
-      <article class="gap-card">
-        <h4>Решение формируется до сбора экспертизы</h4>
-        <div class="chain">
-          <div class="lnk obs"><div class="k"><i>1</i>Наблюдение</div><p class="x">Двое из пяти держали ключевую закрытую информацию больше получаса. Команда уже собирала пакет решения, не зная о деньгах бизнеса и о слабости коалиции.</p></div>
-          <div class="lnk ev"><div class="k"><i>2</i>Доказательство · стенограмма</div>
-            <ul class="ev-l">
-              <li><span class="ts num">06:24</span><img class="ph" src="sergey.jpg" alt=""><span><b>Сергей</b> — «Пока это всё, что я готов положить на стол»</span></li>
-              <li><span class="ts num">12:23</span><img class="ph" src="dmitry.jpg" alt=""><span><b>Дмитрий</b> — «Собираем пакет. Маршрут — смещение 220 метров»</span></li>
-              <li><span class="ts num">31:31</span><img class="ph" src="sergey.jpg" alt=""><span><b>Сергей</b> — впервые называет 120 млн от предпринимателей</span></li>
-              <li><span class="ts num">32:41</span><img class="ph" src="vano.jpg" alt=""><span><b>Вано</b> — впервые говорит, что у коалиции нет ресурсов на долгую юридическую войну</span></li>
-            </ul>
-          </div>
-          <div class="lnk im"><div class="k"><i>3</i>Влияние</div><p class="x">Около двадцати минут пакет собирали без двух ключевых ресурсов. Как только информация легла на стол, решение собралось за две минуты (33:21).</p></div>
-          <div class="lnk tr"><div class="k"><i>4</i>Что тренируем</div><p class="x">Раунд обязательного внесения: до обсуждения вариантов каждый называет ресурс или ограничение, которыми владеет только его сторона.</p></div>
-        </div>
-        <p class="gap-foot"><b>Кейс программы:</b> «Одна картина на пятерых» · <b>Правило в кодекс:</b> первый круг — каждый выкладывает свою закрытую информацию.</p>
-      </article>
-    </div>
-
-    <div class="block">
-      <div class="block-h"><h3>Так выглядит личная траектория</h3><span class="cap">Одна из пяти</span></div>
-      <article class="person">
-        <div class="who">
-          <img class="ph" src="sergey.jpg" alt="">
-          <div><div class="n">Сергей</div><div class="r">В этой сессии работал как эксперт, функцию в команде не взял</div></div>
-        </div>
-        <div>
-          <div class="obs2">
-            <div class="ob g"><div class="cap">Что сработало в этой сессии</div>
-              <p>Когда понадобились деньги, вы принесли их и быстро посчитали, как растянуть вклад бизнеса на шумозащиту и благоустройство.</p>
-              <p class="q"><span class="ts num">38:14</span>«Если экраны у коммерческой зоны сокращаются на шестьсот метров, высвобождается порядка восемнадцати миллионов».</p>
-            </div>
-            <div class="ob r"><div class="cap">Где вклад можно было усилить</div>
-              <p>В этой сессии 120 миллионов бизнеса прозвучали только на 31-й минуте — вы ждали, пока появится решение.</p>
-              <p class="q"><span class="ts num">31:58</span>«Я ждал, пока появится решение. Деньги под разговор не дают».</p>
-            </div>
-          </div>
-          <div class="next"><div class="cap">Следующее действие для тренировки</div><p>В следующем кейсе — деньги и условия своей стороны на стол в первом круге.</p></div>
-          <div class="after"><span class="badge num">31:58 → 04:37</span><div><div class="cap">В повторном прогоне</div><p>На пятой минуте Сергей сам, в первом круге, выкладывает ограничение своей стороны: «Тогда моё. Проектный офис и инженерная команда могут нести не более девяти единиц нагрузки в любом квартале».</p></div></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= ИЗМЕНЕНИЕ ================= -->
-<section class="sec change" id="change">
-  <div class="wrap">
-    <div class="eyebrow">Повторная диагностика</div>
-    <h2 class="h2">Главное — не оценка. <span>Главное — изменение.</span></h2>
-    <ol class="cflow">
-      <li class="cs"><div class="no">01</div><div class="t">Первый прогон</div><div class="d">Находим проблемный поведенческий паттерн — с минутой и цитатой.</div></li>
-      <li class="cs"><div class="no">02</div><div class="t">Тренировка</div><div class="d">Кейсы программы тренируют именно этот паттерн.</div></li>
-      <li class="cs"><div class="no">03</div><div class="t">Новый кейс</div><div class="d">Та же команда, те же 45 минут, другой сюжет.</div></li>
-      <li class="cs fin"><div class="no">04</div><div class="t">Смотрим, изменилось ли именно это поведение</div><div class="d">В тех местах, где был разрыв, а не «в среднем по команде».</div></li>
-    </ol>
-    <div class="cnote"><span class="cap">Как сравниваем</span><p>Сравниваем <strong>не результаты разных кейсов</strong>, а <strong>поведение команды в тех местах, где был выявлен разрыв</strong>.</p></div>
-
-    <div class="cmp" role="table" aria-label="Повторная диагностика демонстрационной команды">
-      <div class="cmp-h" role="row"><span role="columnheader">Место разрыва</span><span role="columnheader">Первый прогон</span><span role="columnheader">Повторный</span><span role="columnheader">Что видно</span></div>
-      <div class="cmp-r" role="row"><span class="p" role="cell">Закрытая информация на столе</span><span class="v b" role="cell">32:41<small>на 31–32-й минуте</small></span><span class="v a" role="cell">05:44<small>основное — в первые шесть минут</small></span><span class="s" role="cell"><span class="pill up">сдвиг есть</span><br>Вано, Михаил, Оксана и Сергей выкладывают ограничения в первом круге; одно указание Вано прозвучало только на 22:34.</span></div>
-      <div class="cmp-r" role="row"><span class="p" role="cell">Роли</span><span class="v b" role="cell">3 / 5<small>3 из 5 ролей сыграны, Реформатор не взят никем, Сергей без роли</small></span><span class="v a" role="cell">4 / 5<small>4 из 5 ролей сыграны, все пять распределены до начала работы</small></span><span class="s" role="cell"><span class="pill up">сдвиг есть</span><br>Организатор сыгран частично — зона следующего цикла.</span></div>
-      <div class="cmp-r" role="row"><span class="p" role="cell">Цель и правило выбора</span><span class="v b" role="cell">29:01<small>на 29-й минуте</small></span><span class="v a" role="cell">00:03<small>на первой минуте</small></span><span class="s" role="cell"><span class="pill up">сдвиг есть</span><br>Дмитрий фиксирует цель обсуждения до разбора проектов.</span></div>
-      <div class="cmp-r" role="row"><span class="p" role="cell">Возражения без ответа</span><span class="v b" role="cell">39%<small>7 из 18</small></span><span class="v a" role="cell">33%<small>4 из 12</small></span><span class="s" role="cell"><span class="pill flat">сдвиг небольшой</span><br>Сдвиг небольшой. Возражение Вано на 33:50 «принято и записано», но по существу команда на него не ответила.</span></div>
-      <div class="cmp-r" role="row"><span class="p" role="cell">Момент решения</span><span class="v b" role="cell">34:20<small>34:20 — 76% времени</small></span><span class="v a" role="cell">34:05<small>34:05 — 76% времени</small></span><span class="s" role="cell"><span class="pill flat">сдвига нет</span><br>Решение объявили на 30:00, но оспорили — окончательно зафиксировали на 34:05.</span></div>
-    </div>
-    <p class="cmp-cap">Первый прогон — кейс ЛЕСОГОРСК, повторный — ВЕКТОР-24 «Инвестиционный комитет промышленного кластера». Та же команда, 45 минут, после программы из шести кейсов.</p>
-  </div>
-</section>
-
-<!-- ================= ПРОГРАММА ================= -->
-<section class="sec" id="program">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Программа развития</div>
-      <h2 class="h2">Программа собирается под разрывы конкретной команды</h2>
-      <p class="lead">После диагностики ЭКИПАЖ собирает программу развития: какие паттерны тренировать, в каком порядке и сколько кейсов на это нужно. Каждый кейс тренирует один паттерн, после каждого — разбор с наставником.</p>
-    </div>
-
-    <div class="fmt">
-      <div class="fmt-box">
-        <div class="cap">Длина программы</div>
-        <div class="len">
-          <div><b>3 кейса</b><span>под один-два главных разрыва</span></div>
-          <div class="on"><b>6 кейсов</b><span>под весь профиль разрывов · пример ниже</span></div>
-          <div><b>больше</b><span>под задачу команды</span></div>
-        </div>
-      </div>
-      <div class="fmt-box">
-        <div class="cap">Для каких команд</div>
-        <div class="aud">
-          <div><b>Команда первых лиц</b><span>Коллегиальное решение и распределение ответственности на уровне правления.</span></div>
-          <div class="on"><b>Проектные команды <span class="tag">пример ниже</span></b><span>Роли, цель, план, изменения и синхронизация исполнения.</span></div>
-          <div><b>Кросс-функциональные команды</b><span>Интересы функций, общий результат, согласование без эскалаций.</span></div>
-          <div><b>Молодые лидеры</b><span>Брать функцию в команде вслух и вносить свою экспертизу вовремя.</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="example">
-      <div class="eyebrow">Пример программы для проектной команды</div>
-      <h3>Командный трек: шесть кейсов на одном сквозном проекте</h3>
-      <p class="ex-s">Запуск распределительного центра — от первой встречи до синхронизации исполнения. Это пример, а не жёсткая конструкция: число кейсов, их порядок и сюжет собираются под команду. Для демонстрационной команды приоритет задала карта сыгранности.</p>
-      <ol class="cases"><li class="cs6"><div class="top6"><span class="no">01</span><span class="pri">приоритет 1</span></div><div class="t">Роли и ответственность в проектной команде</div><div class="nm">«Кто за что отвечает»</div><div class="rl">Правило: Роли — вслух в первые пять минут. У каждой задачи один отвечающий.</div></li><li class="cs6"><div class="top6"><span class="no">02</span><span class="pri">приоритет 3</span></div><div class="t">Цель проекта, результат и ограничения</div><div class="nm">«Что именно мы сдаём»</div><div class="rl">Правило: Цель — одним предложением до разговора о вариантах.</div></li><li class="cs6"><div class="top6"><span class="no">03</span><span class="pri">приоритет 2</span></div><div class="t">Обмен информацией и формирование общей картины проекта</div><div class="nm">«Одна картина на пятерых»</div><div class="rl">Правило: Первый круг — каждый выкладывает свою закрытую информацию.</div></li><li class="cs6"><div class="top6"><span class="no">04</span></div><div class="t">Совместное планирование и согласование графика работ</div><div class="nm">«План, который видят все»</div><div class="rl">Правило: Один общий лист на экране. Отложенное — в лист, с минутой возврата.</div></li><li class="cs6"><div class="top6"><span class="no">05</span></div><div class="t">Риски, изменения и командные решения</div><div class="nm">«Когда план ломается»</div><div class="rl">Правило: Любое изменение — по одной схеме: срок, деньги, объём, кто решает.</div></li><li class="cs6"><div class="top6"><span class="no">06</span></div><div class="t">Синхронизация команды и управление исполнением</div><div class="nm">«Три синхронизации до запуска»</div><div class="rl">Правило: Статус — 90 секунд, у каждого решения — владелец и срок. Встреча начинается с решений прошлой.</div></li></ol>
-    </div>
-
-    <div class="codex">
-      <div class="cap">Кодекс экипажа</div>
-      <h3>Что команда уносит в реальную работу</h3>
-      <p class="s">В ходе кейсов команда формирует собственный набор рабочих правил — конкретных договорённостей, которые можно применять в реальных проектах. В этом примере их шесть, по одной на кейс; у другой команды набор будет своим.</p>
-      <ol><li>Роли — вслух в первые пять минут. У каждой задачи один отвечающий.</li><li>Цель — одним предложением до разговора о вариантах.</li><li>Первый круг — каждый выкладывает свою закрытую информацию.</li><li>Один общий лист на экране. Отложенное — в лист, с минутой возврата.</li><li>Любое изменение — по одной схеме: срок, деньги, объём, кто решает.</li><li>Статус — 90 секунд, у каждого решения — владелец и срок. Встреча начинается с решений прошлой.</li></ol>
-      <div class="ready"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><p><strong>Критерий готовности — правила соблюдаются без напоминания.</strong> Команда сама начинает встречу с ролей, сама возвращает отложенное и сама назначает владельца каждому решению — без наставника в комнате.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= ДЛЯ ОРГАНИЗАЦИИ ================= -->
-<section class="sec band" id="value">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Для организации</div>
-      <h2 class="h2">Что получает организация</h2>
-    </div>
-    <ul class="value">
-      <li class="vl"><div class="no">01</div><div class="t">Доказательная картина работы команды</div><div class="d">Не впечатления, а конкретные эпизоды и наблюдаемое поведение.</div></li>
-      <li class="vl"><div class="no">02</div><div class="t">Прицельное развитие</div><div class="d">Не общий тренинг «про командную работу», а упражнения под реальные разрывы команды.</div></li>
-      <li class="vl"><div class="no">03</div><div class="t">Персональные действия</div><div class="d">Каждый получает понятное следующее действие, которое можно отрабатывать.</div></li>
-      <li class="vl"><div class="no">04</div><div class="t">Динамика</div><div class="d">Повторная диагностика показывает, что изменилось и что развивать дальше.</div></li>
-      <li class="vl"><div class="no">05</div><div class="t">Масштабируемая методика</div><div class="d">Единый подход можно применять к разным типам команд и кейсов.</div></li>
-    </ul>
-  </div>
-</section>
-
-</main>
-
-<footer class="foot">
-  <div class="wrap foot-in">
-    <span class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 14.5h17l-2.2 4.2H5.7L3.5 14.5Z" fill="#fff"/><path d="M12 3v9.5M6.5 8.2 12 6l5.5 2.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wm">ЭКИПАЖ</span></span>
-    <span>Развитие сыгранности команд</span>
-  </div>
-</footer>
-
-</body>
-</html>
+<body><a class="skip" href="#main">Перейти к содержанию</a>
+<header class="top"><div class="wrap navrow"><a class="brand" href="#main" aria-label="Экипаж, на главную"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 14h18l-3 5H6z" fill="currentColor"/><path d="M12 3v10M6 9l6-3 6 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ЭКИПАЖ</a><nav class="navlinks" aria-label="Основная навигация"><a href="#method">Как работает</a><a href="#demo">Демо</a><a href="#program">Программа</a><a href="#audience">Для кого</a></nav><a class="btn small" href="#demo">Открыть демо <span aria-hidden="true">↗</span></a></div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">ИИ-тренажёр командной сыгранности</div><h1>Сыгранность команды — это навык. <span>Его можно развить.</span></h1><p class="lead">Тренируйте совместное принятие решений на управленческих кейсах. Получайте обратную связь по реальному взаимодействию, программу развития и измерение динамики.</p><div class="actions"><a class="btn" href="#demo">Посмотреть, как работает <span aria-hidden="true">→</span></a><a class="btn alt" href="#pilot">Формат пилота</a></div><p class="micro">Интерактивная демонстрация · без регистрации · вымышленные данные</p></div>
+<div class="product" aria-label="Пример интерфейса аналитики команды"><div class="appbar"><strong>◈ &nbsp; ЭКИПАЖ / Командная аналитика</strong><span class="tag">ДЕМО</span></div><div class="appbody"><span class="key">Повторная сессия · учебный пример</span><h3>Как меняется взаимодействие</h3><div class="metrics"><div class="metric"><small>Обмен ключевой информацией</small><b>7 мин.</b><em>было 26 мин.</em></div><div class="metric"><small>Командные функции</small><b>4 / 5</b><em>было 3 / 5</em></div><div class="metric"><small>Фиксация общей цели</small><b>3 мин.</b><em>было 15 мин.</em></div></div><div class="plot"><div class="plot-title">Хронология обсуждения <span>45 минут</span></div><div class="timeline" aria-hidden="true"><div class="track"></div><i class="dot" style="--x:7%"></i><i class="dot" style="--x:16%"></i><i class="dot" style="--x:44%"></i><i class="dot" style="--x:78%"></i><span class="time-label" style="--x:7%">03:00</span><span class="time-label" style="--x:16%">07:00</span><span class="time-label" style="--x:44%">20:00</span><span class="time-label" style="--x:78%">35:00</span></div></div><div class="insight"><span class="symbol">↗</span><div><b>Следующий шаг команды</b><p>Проверять ключевые допущения до фиксации итогового решения.</p></div></div></div><div class="appfoot">Модельный интерфейс · показатели приведены для иллюстрации механики</div></div></div></section>
+<div class="proof"><div class="wrap proof-grid"><div class="proof-item"><span class="proof-icon">01</span><div><b>Практика вместо самооценки</b><p>Наблюдаемые эпизоды командной работы</p></div></div><div class="proof-item"><span class="proof-icon">02</span><div><b>Развитие вместо рейтинга</b><p>Конкретные действия и упражнения</p></div></div><div class="proof-item"><span class="proof-icon">03</span><div><b>Динамика вместо разового теста</b><p>Повторная диагностика поведения</p></div></div></div></div>
+<section class="section" id="skills"><div class="wrap"><div class="head"><div class="eyebrow">Что тренируем</div><h2>Шесть навыков, которые делают команду сильнее</h2><p>Не абстрактное командообразование, а рабочие привычки, которые можно наблюдать, тренировать и переносить в реальные проекты.</p></div><div class="cards"><article class="card"><span class="num">01 / ЦЕЛЬ</span><h3>Единое понимание результата</h3><p>Сформулировать общую цель, критерии успеха и ограничения до обсуждения вариантов.</p></article><article class="card"><span class="num">02 / РОЛИ</span><h3>Распределение функций</h3><p>Согласовать ответственность и использовать экспертизу всех членов команды.</p></article><article class="card"><span class="num">03 / ИНФОРМАЦИЯ</span><h3>Общая картина</h3><p>Вовремя объединять распределённые данные, ресурсы и интересы сторон.</p></article><article class="card"><span class="num">04 / ГИПОТЕЗЫ</span><h3>Проверка вариантов</h3><p>Сравнивать альтернативы, проверять допущения и отвечать на содержательные возражения.</p></article><article class="card"><span class="num">05 / РЕШЕНИЕ</span><h3>Коллективный выбор</h3><p>Фиксировать согласованное решение, критерии выбора и оставшиеся риски.</p></article><article class="card"><span class="num">06 / ИСПОЛНЕНИЕ</span><h3>Синхронизация действий</h3><p>Переводить решения в задачи с ответственными, сроками и контрольными точками.</p></article></div></div></section>
+<section class="section soft" id="method"><div class="wrap"><div class="head"><div class="eyebrow">Как работает</div><h2>От первой сессии до устойчивых командных привычек</h2><p>Единый цикл: наблюдение, обратная связь, практика и повторная проверка.</p></div><div class="steps"><article class="step"><span class="num">01</span><h3>Диагностика</h3><p>Команда решает кейс за 45 минут, используя распределённую информацию. Обсуждение записывается с согласия участников.</p></article><article class="step"><span class="num">02</span><h3>Карта сыгранности</h3><p>ИИ помогает связать наблюдения с эпизодами стенограммы и критериями методики.</p></article><article class="step"><span class="num">03</span><h3>Траектории развития</h3><p>Команда и каждый участник получают рекомендации по конкретным действиям.</p></article><article class="step"><span class="num">04</span><h3>Тренировочная программа</h3><p>Кейсы подбираются под приоритетные навыки. После каждого — разбор и рабочие договорённости.</p></article><article class="step"><span class="num">05</span><h3>Повторная сессия</h3><p>На новом кейсе проверяем те же поведенческие индикаторы и определяем следующий цикл.</p></article></div></div></section>
+<section class="section dark" id="demo"><div class="wrap"><div class="head"><div class="eyebrow">Интерактивное демо</div><h2>Посмотрите на продукт изнутри</h2><p>Пройдите пять экранов: от управленческой задачи до отчёта о динамике. Все данные, реплики и персонажи в этом примере вымышлены.</p></div><div class="demo-shell"><aside class="demo-nav"><div class="brand"><span class="mark">◈</span>ЭКИПАЖ</div><div class="tabs" role="tablist" aria-label="Этапы демонстрации"><button class="tab" role="tab" id="tab-0" aria-selected="true" aria-controls="panel-0">01 &nbsp; Сессия</button><button class="tab" role="tab" id="tab-1" aria-selected="false" aria-controls="panel-1" tabindex="-1">02 &nbsp; Карта сыгранности</button><button class="tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">03 &nbsp; Личная траектория</button><button class="tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">04 &nbsp; Программа</button><button class="tab" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" tabindex="-1">05 &nbsp; Динамика</button></div></aside><div class="demo-main">
+<div id="panel-0" role="tabpanel" aria-labelledby="tab-0" tabindex="0"><div class="title-row"><div><span class="key">Сессия 01 · проектная команда</span><h3>Запуск городского центра услуг</h3><p class="sub">45 минут · 5 участников · модельный кейс</p></div><span class="tag">УЧЕБНЫЙ КЕЙС</span></div><p>Команде предстоит выбрать площадку для нового центра, согласовать бюджет и план запуска. У каждой стороны — собственные данные и ограничения, неизвестные остальным.</p><div class="rolelist"><div class="role"><span class="avatar">А</span>Бюджет</div><div class="role"><span class="avatar">Б</span>Операции</div><div class="role"><span class="avatar">В</span>Клиенты</div><div class="role"><span class="avatar">Г</span>Риски</div><div class="role"><span class="avatar">Д</span>Инфраструктура</div></div><div class="panel-grid"><div class="mini tint"><h4>Задача команды</h4><p>Согласовать площадку, условия запуска, план на 90 дней, распределение ответственности и критические риски.</p></div><div class="mini"><h4>Что фиксирует система</h4><p>Последовательность обсуждения, обмен данными, вопросы, гипотезы, договорённости и итоговое решение.</p></div></div></div>
+<div id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0" hidden><div class="title-row"><div><span class="key">Наблюдение 01 · обмен информацией</span><h3>Сначала общая картина, затем решение</h3><p class="sub">Пример связи вывода с конкретными эпизодами</p></div><span class="tag">МОДЕЛЬНЫЕ ДАННЫЕ</span></div><div class="mini tint"><h4>Наблюдение</h4><p>Обсуждение площадки началось до того, как команда собрала все ключевые ограничения. После появления новых данных предварительный вариант пришлось уточнить.</p></div><div class="panel-grid"><div class="mini"><h4>Эпизоды условной стенограммы</h4><div class="event"><time>08:00</time><p>«Предлагаю начать с центральной площадки».</p></div><div class="event"><time>17:00</time><p>«Предварительно выбираем этот вариант».</p></div><div class="event"><time>26:00</time><p>«Подключение сетей займёт больше времени, чем планировали».</p></div></div><div class="mini"><h4>Возможность развития</h4><p>Собирать ресурсы и ограничения в первом круге обсуждения, до выбора вариантов.</p><div style="height:12px"></div><p><strong>Упражнение:</strong> «Одна картина на пятерых».</p><p><strong>Критерий:</strong> ключевая информация внесена до предварительного решения.</p></div></div></div>
+<div id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden><div class="title-row"><div><span class="key">Индивидуальная обратная связь</span><h3>Персональная траектория развития</h3><p class="sub">Условный участник учебной команды · не профиль реального человека</p></div><span class="tag">ПРИМЕР</span></div><div class="mini tint"><h4>Что получилось в сессии</h4><p>Участник помог конкретизировать ограничения проекта и сформулировать условия реализуемости решения.</p></div><div class="panel-grid"><div class="mini"><h4>Следующее действие</h4><p>В первом круге назвать ключевое ограничение, объяснить его влияние и уточнить, как оно меняет доступные варианты.</p></div><div class="mini"><h4>Как проверить прогресс</h4><p>В новом кейсе сравнить момент внесения информации с моментом начала выбора вариантов.</p><div class="rowline"><span>Первая сессия</span><span>26 мин.</span></div><div class="bar before"><i style="--w:58%"></i></div><div class="rowline"><span>Повторная сессия</span><span>7 мин.</span></div><div class="bar"><i style="--w:16%"></i></div></div></div></div>
+<div id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden><div class="title-row"><div><span class="key">Пример адаптивного трека</span><h3>Программа под задачи команды</h3><p class="sub">Три приоритетных упражнения из возможного полного цикла</p></div><span class="tag">МОДЕЛЬНЫЙ ПЛАН</span></div><div class="mini"><div class="event"><time>01</time><div><h4>Одна картина на пятерых</h4><p>Обязательный обмен распределённой информацией.</p></div></div><div class="event"><time>02</time><div><h4>Что именно мы сдаём</h4><p>Единая цель и критерии выбора до обсуждения решений.</p></div></div><div class="event"><time>03</time><div><h4>Когда план ломается</h4><p>Проверка гипотез, рисков и альтернатив при изменении условий.</p></div></div></div><div class="mini tint" style="margin-top:14px"><h4>Кодекс экипажа</h4><p>Команда формулирует собственное рабочее правило после каждого упражнения и применяет его на следующей сессии.</p></div></div>
+<div id="panel-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden><div class="title-row"><div><span class="key">Повторная диагностика</span><h3>Что изменилось в командной работе</h3><p class="sub">Сравниваются одинаковые индикаторы на разных учебных кейсах</p></div><span class="tag">СИНТЕТИЧЕСКИЕ ДАННЫЕ</span></div><div class="compare" aria-label="Иллюстративные показатели до и после"><div class="colhead">Показатель</div><div class="colhead">До</div><div class="colhead">После</div><div>Ключевая информация</div><strong>26 мин.</strong><strong class="good">7 мин.</strong><div>Фиксация цели</div><strong>15 мин.</strong><strong class="good">3 мин.</strong><div>Командные функции</div><strong>3 / 5</strong><strong class="good">4 / 5</strong><div>Возражения без ответа</div><strong>4 / 12</strong><strong>4 / 12</strong><div>Фиксация решения</div><strong>36 мин.</strong><strong>35 мин.</strong></div><div class="mini tint" style="margin-top:17px"><h4>Следующий цикл</h4><p>Продолжить работу с содержательными возражениями. В этом условном примере динамика по этому индикатору отсутствует.</p></div></div>
+<div class="nextrow"><span id="step-status" aria-live="polite">Экран 1 из 5</span><button class="btn small" id="next-demo">Далее →</button></div></div></div><p class="demo-notice">Демо показывает логику интерфейса, а не работающий анализ ИИ. Числа не являются результатами исследования или обещанием эффективности.</p></div></section>
+<section class="section" id="program"><div class="wrap"><div class="head"><div class="eyebrow">Программа развития</div><h2>Тренировки, которые становятся рабочими привычками</h2><p>От короткого трека из трёх кейсов до расширенной программы. Состав и последовательность зависят от цели и результатов диагностики.</p></div><div class="program-grid"><article class="lesson"><span class="num">01 · РОЛИ</span><h3>Кто за что отвечает</h3><p>Распределение функций и ответственности.</p><p class="rule"><b>Рабочее правило:</b> роли согласованы до начала работы.</p></article><article class="lesson"><span class="num">02 · ЦЕЛЬ</span><h3>Что именно мы сдаём</h3><p>Общий результат и критерии успеха.</p><p class="rule"><b>Рабочее правило:</b> цель сформулирована до вариантов.</p></article><article class="lesson"><span class="num">03 · ИНФОРМАЦИЯ</span><h3>Одна картина на пятерых</h3><p>Объединение ресурсов и ограничений.</p><p class="rule"><b>Рабочее правило:</b> первый круг — ключевые данные.</p></article><article class="lesson"><span class="num">04 · ПЛАН</span><h3>План, который видят все</h3><p>Совместное планирование и зависимости.</p><p class="rule"><b>Рабочее правило:</b> единый план и контрольные точки.</p></article><article class="lesson"><span class="num">05 · ИЗМЕНЕНИЯ</span><h3>Когда план ломается</h3><p>Риски, гипотезы и новые обстоятельства.</p><p class="rule"><b>Рабочее правило:</b> оценка влияния изменений до выбора.</p></article><article class="lesson"><span class="num">06 · ИСПОЛНЕНИЕ</span><h3>Три синхронизации до запуска</h3><p>Согласование действий и проверка исполнения.</p><p class="rule"><b>Рабочее правило:</b> у каждого решения есть владелец и срок.</p></article></div></div></section>
+<section class="section soft" id="ai"><div class="wrap"><div class="head"><div class="eyebrow">Методика + искусственный интеллект</div><h2>ИИ помогает наблюдать. Методика помогает развивать.</h2><p>Мы анализируем действия в контексте сессии, а не определяем ценность человека или его профессиональную состоятельность.</p></div><div class="split"><article class="feature"><span class="num">ИНСТРУМЕНТ</span><h3>Что делает ИИ</h3><ul><li>Структурирует обсуждение и стенограмму.</li><li>Связывает наблюдения с эпизодами сессии.</li><li>Размечает заданные поведенческие индикаторы.</li><li>Помогает сформировать рекомендации и сопоставить динамику.</li></ul></article><article class="feature"><span class="num">МЕТОДИКА</span><h3>Что остаётся за человеком</h3><ul><li>Определение критериев и правил интерпретации.</li><li>Проверка спорных выводов и контекста.</li><li>Выбор приоритетов и программы развития.</li><li>Рефлексия команды и перенос навыков в работу.</li></ul></article></div></div></section>
+<section class="section" id="audience"><div class="wrap"><div class="head"><div class="eyebrow">Для кого</div><h2>Одна методика — разные командные задачи</h2></div><div class="cards"><article class="card"><span class="num">01</span><h3>Управленческие команды</h3><p>Коллегиальный выбор, согласование интересов и распределение ответственности.</p></article><article class="card"><span class="num">02</span><h3>Проектные команды</h3><p>Общая цель, синхронизация исполнения, работа с изменениями и зависимостями.</p></article><article class="card"><span class="num">03</span><h3>Образовательные программы</h3><p>Практика командного лидерства для молодых руководителей, студентов и участников акселераторов.</p></article></div></div></section>
+<section class="section soft" id="trust"><div class="wrap trust"><div class="trust-copy"><div class="eyebrow">Принцип работы с данными</div><h2>Развитие без публичных персональных оценок</h2><p>Публичная демонстрация строится исключительно на модельных данных. При работе с реальной командой формат записи, доступ к отчётам и использование результатов должны быть согласованы заранее.</p><p>Обратная связь описывает конкретные действия в контексте сессии, а не навешивает ярлыки на участников.</p></div><div class="card"><span class="num">ПРАКТИЧЕСКАЯ ОСНОВА</span><h3>Создано практиками командного лидерства</h3><p>В основе проекта — опыт управленческой команды «Экипаж», победившей в конкурсе «Лидеры России. Команда», и работа над применением ИИ в развитии командного взаимодействия.</p><p class="micro">Командное достижение не является доказательством эффекта тренажёра.</p></div></div></section>
+<section class="section"><div class="wrap faq"><div class="head"><div class="eyebrow">Вопросы о продукте</div><h2>Что важно знать перед стартом</h2></div><details><summary>Чем это отличается от обычного тренинга?</summary><p>Программа опирается на конкретные эпизоды командной работы, а повторная сессия позволяет сравнивать одни и те же поведенческие индикаторы.</p></details><details><summary>Сколько времени занимает одна сессия?</summary><p>В базовом формате решение кейса занимает 45 минут. Разбор, настройка программы и последующие занятия планируются отдельно.</p></details><details><summary>Может ли ИИ самостоятельно оценить руководителя?</summary><p>Нет. Наблюдения относятся к поведению в конкретной сессии. Интерпретация требует критериев, контекста и проверки спорных выводов человеком.</p></details><details><summary>Можно ли адаптировать кейсы под организацию?</summary><p>Да, в предлагаемом формате пилота сюжет, состав упражнений и цели развития согласуются с задачами команды.</p></details></div></section>
+<section class="section" id="pilot" style="padding-top:0"><div class="wrap"><div class="pilot"><div><div class="eyebrow">Первый шаг</div><h2>Начните с одной команды и одной задачи</h2><p>Предлагаемый пилот: первичная диагностика, согласование приоритетов, короткая программа и повторная сессия. Формат и критерии результата определяются вместе с заказчиком.</p><div class="actions"><a class="btn" href="#demo">Изучить демо →</a></div></div><div class="card"><h3>Подготовить запрос на пилот</h3><p>Скопируйте краткий шаблон и направьте его организатору проекта через ваш рабочий канал.</p><button class="btn alt small" id="copy-pilot" style="margin-top:15px">Скопировать запрос</button><div class="status" id="copy-status" aria-live="polite"></div></div></div></div></section>
+</main><footer class="footer"><div class="wrap footrow"><a class="brand" href="#main"><span class="mark">◈</span>ЭКИПАЖ</a><span>ИИ-тренажёр командной сыгранности</span><a href="#trust">Принципы работы с данными</a></div></footer>
+<script>
+(()=>{const tabs=[...document.querySelectorAll('[role=tab]')],panels=[...document.querySelectorAll('[role=tabpanel]')],next=document.querySelector('#next-demo'),status=document.querySelector('#step-status');let active=0;function show(i,focus=false){active=(i+tabs.length)%tabs.length;tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===active));t.tabIndex=j===active?0:-1;panels[j].hidden=j!==active});status.textContent=`Экран ${active+1} из ${tabs.length}`;next.textContent=active===tabs.length-1?'Сначала ↺':'Далее →';if(focus)tabs[active].focus()}tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(i));t.addEventListener('keydown',e=>{let j;if(['ArrowRight','ArrowDown'].includes(e.key))j=i+1;else if(['ArrowLeft','ArrowUp'].includes(e.key))j=i-1;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;else return;e.preventDefault();show(j,true)})});next.addEventListener('click',()=>show(active+1));const copy=document.querySelector('#copy-pilot'),out=document.querySelector('#copy-status');const msg='Здравствуйте! Хотим обсудить пилот тренажёра ЭКИПАЖ.\nОрганизация: \nТип и размер команды: \nЗадача развития: \nЖелаемый период пилота: \nКонтакт для связи: ';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg);out.textContent='Шаблон скопирован.'}catch(e){const area=document.createElement('textarea');area.value=msg;area.setAttribute('aria-label','Шаблон запроса на пилот');area.style.cssText='width:100%;min-height:150px;margin-top:10px';out.replaceChildren(area);area.focus();area.select();}})})();
+</script></body></html>
